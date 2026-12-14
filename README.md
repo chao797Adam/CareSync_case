@@ -535,6 +535,31 @@ Despite using a different implementation architecture,
 the dbt-based solution successfully reproduced the core
 business metrics of the reference project.
 
+### Additional Business-Level Validation
+
+Two business questions demonstrated using Databricks
+Genie in the reference project were independently
+validated using SQL against the dbt Gold models.
+
+#### Which state has the highest number of patients?
+
+![Patient Count by State](Assets/patient_count_by_state_validation.png)
+
+Texas ranked first with 1,002 patients, followed by
+California and Florida with 400 patients each,
+matching the reference project.
+
+#### Hospital-wise Lab Test Results Count
+
+![Hospital Lab Test Count](Assets/hospital_lab_test_count_validation.png)
+
+The top five hospitals and their lab test counts
+matched the reference project, with Portland Care
+Center ranking first at 186 tests.
+
+Both queries confirmed consistent business-level
+aggregation results between the two implementations.
+
 ## 12. End-to-End Execution and Repeatability
 
 The pipeline is executed manually in dependency order: run `source_to_bronze`, then run dbt from the project directory. Do not rerun the source seed or incremental simulation notebooks for a no-change run.

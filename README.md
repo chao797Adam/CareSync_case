@@ -470,6 +470,71 @@ dbt test --select gold
 
 ![Gold data quality tests](Assets/gold_data_quality_tests.png)
 
+### Business KPI Validation
+
+To further validate the Gold layer, key business metrics were
+compared against the reference project's Databricks dashboard.
+
+#### Reference Dashboard
+
+![Reference Dashboard](Assets/KPI%20dashboard_ref.png)
+
+#### SQL Validation
+
+The following SQL query validates the core business metrics
+directly from the three Gold reporting tables.
+
+```sql
+select
+    count(*) as patient_count,
+    count(distinct registered_hospital_id) as hospital_count,
+    count(distinct insurance_provider_id) as provider_count,
+    round(avg(age), 1) as average_age,
+    sum(total_tests) as patient_360_total_tests,
+
+    (
+        select sum(total_tests)
+        from doc_hospital.gold.hospital_daily_summary
+    ) as hospital_daily_total_tests,
+
+    (
+        select sum(total_tests)
+        from doc_hospital.gold.lab_test_trends
+    ) as lab_trend_total_tests,
+
+    sum(abnormal_tests) as abnormal_tests,
+    sum(critical_tests) as critical_tests
+
+from doc_hospital.gold.patient_360;
+```
+
+#### Validation Results
+
+![Business KPI Validation 1](Assets/KPI%20validation1.png)
+
+![Business KPI Validation 2](Assets/KPI%20validation2.png)
+
+| Business KPI | Reference | Actual | Result |
+|---|---:|---:|---|
+| Patient Count | 5,003 | 5,003 | Match |
+| Hospital Count | 50 | 50 | Match |
+| Provider Count | 25 | 25 | Match |
+| Average Age | 41.1 | 41.4 | Minor Difference |
+| Patient 360 Total Tests | 8,248 | 8,248 | Match |
+| Hospital Daily Total Tests | 8,248 | 8,248 | Match |
+| Lab Trend Total Tests | 8,248 | 8,248 | Match |
+| Abnormal Tests | 1,834 | 1,834 | Match |
+| Critical Tests | 683 | 683 | Match |
+
+Eight out of nine business KPIs exactly matched the reference
+dashboard. The minor difference in average age (0.3 years)
+is likely attributable to different execution dates and age
+calculation methods.
+
+Despite using a different implementation architecture,
+the dbt-based solution successfully reproduced the core
+business metrics of the reference project.
+
 ## 12. End-to-End Execution and Repeatability
 
 The pipeline is executed manually in dependency order: run `source_to_bronze`, then run dbt from the project directory. Do not rerun the source seed or incremental simulation notebooks for a no-change run.

@@ -1,0 +1,23 @@
+version: 2
+
+sources:
+  - name: bronze
+    database: doc_hospital
+    schema: bronze
+    description: "Raw hospital data ingested through CTAS and Auto Loader."
+
+    tables:
+      - name: hospitals
+        description: "Hospital master data."
+
+      - name: doctors
+        description: "Doctor master data."
+
+      - name: patients
+        description: "Patient master data."
+
+      - name: insurance_providers
+        description: "Insurance provider data ingested from CSV files."
+
+      - name: lab_results
+        description: "Laboratory results ingested from CSV files."

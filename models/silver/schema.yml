@@ -1,0 +1,132 @@
+version: 2
+
+models:
+  - name: hospitals
+    columns:
+      - name: hospital_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hospital_name
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        data_tests:
+          - not_null
+
+  - name: doctors
+    columns:
+      - name: doctor_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: hospital_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hospitals')
+                field: hospital_id
+
+      - name: ingested_at
+        data_tests:
+          - not_null
+
+  - name: patients
+    columns:
+      - name: patient_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: registered_hospital_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('hospitals')
+                field: hospital_id
+
+      - name: insurance_provider_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('insurance_providers')
+                field: insurance_provider_id
+
+      - name: updated_at
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        data_tests:
+          - not_null
+
+  - name: insurance_providers
+    columns:
+      - name: insurance_provider_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: provider_name
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        data_tests:
+          - not_null
+
+  - name: lab_results
+    columns:
+      - name: lab_result_id
+        data_tests:
+          - unique
+          - not_null
+
+      - name: patient_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('patients')
+                field: patient_id
+
+      - name: hospital_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hospitals')
+                field: hospital_id
+
+      - name: doctor_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('doctors')
+                field: doctor_id
+
+      - name: test_date
+        data_tests:
+          - not_null
+
+      - name: ingested_at
+        data_tests:
+          - not_null
+
+  - name: calendar
+    description: "Calendar dimension covering 1940 to 2030."
+    columns:
+      - name: date_key
+        data_tests:
+          - unique
+          - not_null
+
+      - name: date
+        data_tests:
+          - unique
+          - not_null

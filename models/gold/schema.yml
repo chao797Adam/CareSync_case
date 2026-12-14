@@ -1,0 +1,103 @@
+version: 2
+
+models:
+  - name: patient_360
+    description: "Patient-level demographic and laboratory test summary."
+
+    columns:
+      - name: patient_id
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('patients')
+                field: patient_id
+
+      - name: patient_name
+        data_tests:
+          - not_null
+
+      - name: total_tests
+        data_tests:
+          - not_null
+
+      - name: abnormal_tests
+        data_tests:
+          - not_null
+
+      - name: critical_tests
+        data_tests:
+          - not_null
+
+  - name: hospital_daily_summary
+    description: "Daily laboratory test performance by hospital."
+
+    columns:
+      - name: hospital_id
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('hospitals')
+                field: hospital_id
+
+      - name: test_date
+        data_tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('calendar')
+                field: date
+
+      - name: total_tests
+        data_tests:
+          - not_null
+
+      - name: unique_patients
+        data_tests:
+          - not_null
+
+      - name: active_doctors
+        data_tests:
+          - not_null
+
+      - name: abnormal_rate
+        data_tests:
+          - not_null
+
+      - name: critical_rate
+        data_tests:
+          - not_null
+
+  - name: lab_test_trends
+    description: "Monthly laboratory test trends by test type."
+
+    columns:
+      - name: test_name
+        data_tests:
+          - not_null
+
+      - name: year
+        data_tests:
+          - not_null
+
+      - name: month
+        data_tests:
+          - not_null
+
+      - name: year_month_key
+        data_tests:
+          - not_null
+
+      - name: total_tests
+        data_tests:
+          - not_null
+
+      - name: abnormal_rate
+        data_tests:
+          - not_null
+
+      - name: critical_rate
+        data_tests:
+          - not_null
